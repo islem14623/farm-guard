@@ -127,6 +127,14 @@ pytest
 - [ ] Add alerts through Telegram or another working channel
 - [ ] Add Terraform for the infrastructure
 
+## Security and operations
+- Secrets are in `.env` (not in Git). Copy `.env.example` to `.env` and set your own values.
+- The database port is **not published**: only the API reaches it through the Docker network.
+- The API and frontend are bound to `127.0.0.1` for local development.
+- All services use `restart: unless-stopped`.
+- Backup: `docker compose exec db pg_dump -U farmguard farmguard > backup.sql`
+- Restore: create an empty database, then `psql ... < backup.sql`. The restore was tested.
+
 ## Author
 
 Islem Chenafi, Junior DevOps / Cloud Engineer
